@@ -4,7 +4,7 @@ import 'package:soul_gate/core/constants/app_assert_image.dart';
 import 'package:soul_gate/core/util/app_navigation.dart';
 import 'package:soul_gate/features/auth/views/sign_up_screen.dart';
 import 'package:soul_gate/features/auth/views/verify_email_screen.dart';
-import 'package:soul_gate/features/auth/views/widget/language_selection_dialog.dart';
+import 'package:soul_gate/features/auth/views/widget/language_selector_button.dart';
 import '../../../core/constants/app_colors.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_strings.dart';
@@ -44,57 +44,11 @@ class SingInScreen extends StatelessWidget {
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // ✅ Language Selection Button (Top Right)
-                        // Align(
-                        //   alignment: Alignment.topRight,
-                        //   child: GestureDetector(
-                        //     onTap: () => LanguageSelectionDialog.show(context),
-                        //     child: Container(
-                        //       padding: const EdgeInsets.symmetric(
-                        //         horizontal: 12,
-                        //         vertical: 8,
-                        //       ),
-                        //       decoration: BoxDecoration(
-                        //         color: Colors.white.withOpacity(0.15),
-                        //         borderRadius: BorderRadius.circular(20),
-                        //         border: Border.all(
-                        //           color: Colors.white.withOpacity(0.3),
-                        //           width: 1,
-                        //         ),
-                        //       ),
-                        //       child: Row(
-                        //         mainAxisSize: MainAxisSize.min,
-                        //         children: [
-                        //           Text(
-                        //             strings.language,
-                        //             style: TextStyle(
-                        //               color: Colors.white,
-                        //               fontSize: 12,
-                        //               fontWeight: FontWeight.w500,
-                        //             ),
-                        //           ),
-                        //           const SizedBox(width: 6),
-                        //           Obx(() => Text(
-                        //             Get.find<LanguageController>().isEnglish
-                        //                 ? strings.english
-                        //                 : strings.spanish,
-                        //             style: TextStyle(
-                        //               color: Colors.white,
-                        //               fontSize: 12,
-                        //               fontWeight: FontWeight.w600,
-                        //             ),
-                        //           )),
-                        //           const SizedBox(width: 4),
-                        //           Icon(
-                        //             Icons.keyboard_arrow_down,
-                        //             color: Colors.white,
-                        //             size: 16,
-                        //           ),
-                        //         ],
-                        //       ),
-                        //     ),
-                        //   ),
-                        // ),
+                        // Language Selection Button (Top Right)
+                        const Align(
+                          alignment: Alignment.topRight,
+                          child: LanguageSelectorButton(),
+                        ),
 
                         SizedBox(height: 50.h),
 

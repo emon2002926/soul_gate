@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../../features/auth/views/widget/language_selector_button.dart';
 import '../../../constants/app_assert_image.dart';
 import 'package:get/get.dart';
 import '../../../constants/app_strings.dart';
+import '../../../language_controller.dart';
 import '../../../widgets/buttons/app_button.dart';
 import '../controller/onboarding_controller.dart';
 
@@ -12,6 +14,9 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(OnboardingController());
+    if (!Get.isRegistered<LanguageController>()) {
+      Get.put(LanguageController());
+    }
 
     return Scaffold(
       body: Container(
@@ -24,9 +29,21 @@ class OnboardingScreen extends StatelessWidget {
           ),
         ),
         child: SafeArea(
-          child: Column(
-            children: [
-              // PageView Content
+          child: GetBuilder<LanguageController>(
+            builder: (_) => Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(
+                    top: _getResponsiveSize(context, 12),
+                    right: _getResponsiveSize(context, 24),
+                  ),
+                  child: const Align(
+                    alignment: Alignment.topRight,
+                    child: LanguageSelectorButton(),
+                  ),
+                ),
+
+                // PageView Content
               Expanded(
                 child: PageView.builder(
                   controller: controller.pageController,
@@ -103,6 +120,7 @@ class OnboardingScreen extends StatelessWidget {
 
               SizedBox(height: _getResponsiveSize(context, 20)),
             ],
+            ),
           ),
         ),
       ),

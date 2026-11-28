@@ -4,18 +4,21 @@ import 'package:get/get.dart';
 import '../../../core/constants/app_assert_image.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../core/language_controller.dart';
 import '../../../core/widgets/buttons/app_button.dart';
 import '../../../core/widgets/text/app_text.dart';
 import '../../../core/widgets/text/text_field/AppTextFiled.dart';
 import '../view_models/sign_up_controller.dart';
+import 'widget/language_selector_button.dart';
 class SignUpScreen extends StatelessWidget {
   const SignUpScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(SignUpController());
-    final appStrings = AppStrings.instance;
-
+    if (!Get.isRegistered<LanguageController>()) {
+      Get.put(LanguageController());
+    }
 
     return Scaffold(
       extendBodyBehindAppBar: true, // Allow body to extend behind AppBar
@@ -27,6 +30,14 @@ class SignUpScreen extends StatelessWidget {
           onPressed: () => Navigator.of(context).pop(),
         ),
         centerTitle: true,
+        actions: [
+          GetBuilder<LanguageController>(
+            builder: (_) => const Padding(
+              padding: EdgeInsets.only(right: 16.0),
+              child: Center(child: LanguageSelectorButton()),
+            ),
+          ),
+        ],
       ),
       body: Container(
         width: double.infinity,
@@ -41,7 +52,10 @@ class SignUpScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Form(
+              child: GetBuilder<LanguageController>(
+                builder: (_) {
+                  final appStrings = AppStrings.instance;
+                  return Form(
                 key: controller.formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -186,6 +200,8 @@ class SignUpScreen extends StatelessWidget {
                     const SizedBox(height: 40),
                   ],
                 ),
+              );
+                },
               ),
             ),
           ),
